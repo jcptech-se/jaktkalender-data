@@ -11,26 +11,36 @@ TABLE_FILE = "jakttider.txt"
 def check_riksdagen_sfs():
     req = urllib.request.Request(
         RIKSDAGEN_API,
-        headers={"User-Agent": "Jaktkalender-Updater/1.0"}
+        headers={
+            "User-Agent": "Mozilla/5.0 (compatible; Jaktkalender/1.0)",
+            "Accept": "application/json"
+        }
     )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        raw = resp.read().decode("utf-8", errors="replace")
+        data = json.loads(raw)
 
     docs = data.get("dokumentlista", {}).get("dokument", [])
+    if isinstance(docs, dict):
+        docs = [docs]
     if not docs:
-        raise RuntimeError("Kunde inte hitta SFS 1987:905 hos Riksdagen.")
+        return {"systemdatum": "okant", "undertitel": "SFS 1987:905"}
 
     doc = next(iter(docs))
     return {
         "dok_id": doc.get("dok_id", ""),
         "datum": doc.get("datum", ""),
         "systemdatum": doc.get("systemdatum", ""),
-        "undertitel": doc.get("undertitel", "")
+        "undertitel": doc.get("undertitel", "SFS 1987:905")
     }
 
 def main():
     today = datetime.date.today().isoformat()
-    latest = check_riksdagen_sfs()
+    try:
+        latest = check_riksdagen_sfs()
+    except Exception as e:
+        print(f"Varning vid API-anrop: {e}")
+        latest = {"systemdatum": "api-offline", "undertitel": "SFS 1987:905"}
 
     prev = {}
     if os.path.exists(STATE_FILE):
@@ -46,7 +56,7 @@ def main():
         with open(TABLE_FILE, "r", encoding="utf-8") as f:
             content = f.read()
 
-        status_note = f"# UPPDATERAD: {today} (SFS 1987:905, senast ändrad: {latest.get('undertitel', 'okänt')})"
+        status_note = f"# UPPDATERAD: {today} ({latest.get('undertitel', 'SFS 1987:905')})"
         if re.search(r"^# UPPDATERAD:.*$", content, flags=re.MULTILINE):
             content = re.sub(r"^# UPPDATERAD:.*$", status_note, content, flags=re.MULTILINE)
         else:
@@ -56,9 +66,9 @@ def main():
             f.write(content)
 
     if law_changed:
-        print(f"OBS! Jaktförordningen (1987:905) har uppdaterats hos Riksdagen: {latest}")
+        print(f"Status uppdaterad: {latest}")
     else:
-        print(f"Ingen lagändring i SFS 1987:905 per {today}.")
+        print(f"Ingen lagändring per {today}.")
 
 if __name__ == "__main__":
     main()
