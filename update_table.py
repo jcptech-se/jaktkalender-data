@@ -20,7 +20,7 @@ def check_riksdagen_sfs():
     if not docs:
         raise RuntimeError("Kunde inte hitta SFS 1987:905 hos Riksdagen.")
 
-    doc = docs[0]
+    doc = next(iter(docs))
     return {
         "dok_id": doc.get("dok_id", ""),
         "datum": doc.get("datum", ""),
