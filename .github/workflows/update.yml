@@ -13,15 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Hämta repo
-        uses: actions/checkout@v4
-
-      - name: Ställ in Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
+        uses: actions/checkout@v5
 
       - name: Kontrollera Jaktförordningen och uppdatera tabell
-        run: python update_table.py
+        run: python3 update_table.py
 
       - name: Spara ändringar om filen uppdaterats
         run: |
