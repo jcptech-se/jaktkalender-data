@@ -1,49 +1,55 @@
-# FORMAT: LAN;ART;START_MMDD;SLUT_MMDD;REGLER;KORT_TEXT;DATUM_TEXT;FARG
-# UPPDATERAD: 2026-12-09 (SFS 1987:905)
+# UPPDATERAD: 2026-12-09
+# FORMAT: LAN;ART;START_MD;SLUT_MD;WEBB_REGEL;SKARM_REGEL;DATUM_TEXT;FARG
 
-# KRONVILT (INOM KSO)
-ALL;KRON_KSO;1008;0131;Alla djur (KSO);Alla djur (KSO);8 okt - 31 jan;GREEN
+# --- ÄLG (Enligt ÄSO / licensområde) ---
+ALL;ALG;1008;131;Lovlig (enligt ÄSO/licens);Lovlig (ÄSO/licens);8 okt - 31 jan;GREEN
+ALL;ALG;201;1007;Fredat (ej lovligt);Fredat;1 feb - 7 okt;RED
+
+# --- KRONVILT (Inom KSO - Södermanland & Västra Götaland) ---
+ALL;KRON_KSO;816;930;Hind & kalv (smyg/vakt);Hind/kalv (smyg);16 aug - 30 sep;ORANGE
 ALL;KRON_KSO;1001;1007;Hind & kalv (KSO);Hind & kalv (KSO);1 okt - 7 okt;GREEN
-ALL;KRON_KSO;0816;0930;Hind & kalv (smyg/vakt);Hind/kalv (smyg);16 aug - 30 sep;ORANGE
-ALL;KRON_KSO;0201;0229;Hind & kalv (smyg/vakt);Hind/kalv (smyg);1 feb - 28/29 feb;ORANGE
-ALL;KRON_KSO;0301;0815;Fredat (ej lovligt);Fredat;1 mar - 15 aug;RED
+ALL;KRON_KSO;1008;131;Alla djur (KSO);Alla djur (KSO);8 okt - 31 jan;GREEN
+ALL;KRON_KSO;201;229;Hind & kalv (smyg/vakt);Hind/kalv (smyg);1 feb - 28 feb;ORANGE
+ALL;KRON_KSO;301;815;Fredat (ej lovligt);Fredat;1 mar - 15 aug;RED
 
-# KRONVILT (UTANFOR KSO)
-VG;KRON_VG;0101;0131;Endast årskalv (ej KSO);Årskalv (ej KSO);1 jan - 31 jan;GREEN
-VG;KRON_VG;0201;1231;Fredat (ej lovligt);Fredat;1 feb - 31 dec;RED
-SOD;KRON_SOD;1001;0131;Endast årskalv (ej KSO);Årskalv (ej KSO);1 okt - 31 jan;GREEN
-SOD;KRON_SOD;0816;0930;Årskalv (smyg/vakt);Årskalv (smyg);16 aug - 30 sep;ORANGE
-SOD;KRON_SOD;0201;0815;Fredat (ej lovligt);Fredat;1 feb - 15 aug;RED
+# --- KRONVILT (Utanför KSO - Södermanland) ---
+SOD;KRON_SOD;816;930;Årskalv (smyg/vakt);Årskalv (smyg);16 aug - 30 sep;ORANGE
+SOD;KRON_SOD;1001;131;Endast årskalv (ej KSO);Årskalv (ej KSO);1 okt - 31 jan;GREEN
+SOD;KRON_SOD;201;815;Fredat (ej lovligt);Fredat;1 feb - 15 aug;RED
 
-# DOVVILT
+# --- KRONVILT (Utanför KSO - Västra Götaland) ---
+VG;KRON_VG;101;131;Endast årskalv (ej KSO);Årskalv (ej KSO);1 jan - 31 jan;GREEN
+VG;KRON_VG;201;1231;Fredat (ej lovligt);Fredat;1 feb - 31 dec;RED
+
+# --- DOVVILT ---
+ALL;DOV;901;930;Hornbärande & kalv (smyg);Horn/kalv (smyg);1 sep - 30 sep;ORANGE
 ALL;DOV;1001;1020;Alla djur;Alla djur;1 okt - 20 okt;GREEN
-ALL;DOV;1116;0229;Alla djur;Alla djur;16 nov - 28/29 feb;GREEN
-ALL;DOV;0901;0930;Hornbärande & kalv (smyg);Horn/kalv (smyg);1 sep - 30 sep;ORANGE
 ALL;DOV;1021;1115;Hind & kalv;Hind & kalv;21 okt - 15 nov;GREEN
-ALL;DOV;0301;0331;Hind & kalv (smyg/vakt);Hind/kalv (smyg);1 mar - 31 mar;ORANGE
-ALL;DOV;0401;0831;Fredat (ej lovligt);Fredat;1 apr - 31 aug;RED
+ALL;DOV;1116;229;Alla djur;Alla djur;16 nov - 28 feb;GREEN
+ALL;DOV;301;331;Hind & kalv (smyg/vakt);Hind/kalv (smyg);1 mar - 31 mar;ORANGE
+ALL;DOV;401;831;Fredat (ej lovligt);Fredat;1 apr - 31 aug;RED
 
-# RADJUR
-ALL;RAD;1001;0131;Alla djur;Alla djur;1 okt - 31 jan;GREEN
-ALL;RAD;0501;0615;Bock (smyg/vakt);Bock (smyg/vakt);1 maj - 15 jun;ORANGE
-ALL;RAD;0816;0831;Bock (smyg/vakt);Bock (smyg/vakt);16 aug - 31 aug;ORANGE
-ALL;RAD;0901;0930;Bock & kid (smyg/vakt);Bock & kid (smyg);1 sep - 30 sep;ORANGE
-ALL;RAD;0201;0430;Fredat (ej lovligt);Fredat;1 feb - 30 apr;RED
-ALL;RAD;0616;0815;Fredat (ej lovligt);Fredat;16 jun - 15 aug;RED
+# --- RÅDJUR ---
+ALL;RAD;501;615;Bock (smyg/vakt);Bock (smyg/vakt);1 maj - 15 jun;ORANGE
+ALL;RAD;816;831;Bock (smyg/vakt);Bock (smyg/vakt);16 aug - 31 aug;ORANGE
+ALL;RAD;901;930;Bock & kid (smyg/vakt);Bock & kid (smyg);1 sep - 30 sep;ORANGE
+ALL;RAD;1001;131;Alla djur;Alla djur;1 okt - 31 jan;GREEN
+ALL;RAD;201;430;Fredat (ej lovligt);Fredat;1 feb - 30 apr;RED
+ALL;RAD;616;815;Fredat (ej lovligt);Fredat;16 jun - 15 aug;RED
 
-# VILDSVIN
-ALL;BOAR;0401;0131;Alla (ej förande sugga);Alla (ej sugga);1 apr - 31 jan;GREEN
-ALL;BOAR;0201;0331;Endast årsunge;Endast årsunge;1 feb - 31 mar;ORANGE
+# --- VILDSVIN ---
+ALL;BOAR;401;131;Alla (ej förande sugga);Alla (ej förande sugga);1 apr - 31 jan;GREEN
+ALL;BOAR;201;331;Endast årsunge;Endast årsunge;1 feb - 31 mar;ORANGE
 
-# HARE
-ALL;HARE;0901;0215;Skogs- & fälthare;Skogs & fälthare;1 sep - 15 feb;GREEN
-ALL;HARE;0216;0229;Endast fälthare;Endast fälthare;16 feb - 28/29 feb;ORANGE
-ALL;HARE;0301;0831;Fredat (ej lovligt);Fredat;1 mar - 31 aug;RED
+# --- BÄVER ---
+ALL;BEAV;1001;510;Alla djur;Alla djur;1 okt - 10 maj;GREEN
+ALL;BEAV;511;930;Fredat (ej lovligt);Fredat;11 maj - 30 sep;RED
 
-# BAVER
-ALL;BEAV;1001;0510;Alla djur;Alla djur;1 okt - 10 maj;GREEN
-ALL;BEAV;0511;0930;Fredat (ej lovligt);Fredat;11 maj - 30 sep;RED
+# --- RÄV ---
+ALL;FOX;801;315;Alla djur;Alla djur;1 aug - 15 mar;GREEN
+ALL;FOX;316;731;Fredat (ej lovligt);Fredat;16 mar - 31 jul;RED
 
-# RAV
-ALL;FOX;0801;0315;Alla djur;Alla djur;1 aug - 15 mar;GREEN
-ALL;FOX;0316;0731;Fredat (ej lovligt);Fredat;16 mar - 31 jul;RED
+# --- HARE ---
+ALL;HARE;901;215;Skogs- & fälthare;Skogs & fälthare;1 sep - 15 feb;GREEN
+ALL;HARE;216;229;Endast fälthare;Endast fälthare;16 feb - 28 feb;ORANGE
+ALL;HARE;301;831;Fredat (ej lovligt);Fredat;1 mar - 31 aug;RED
