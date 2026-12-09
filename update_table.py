@@ -8,6 +8,7 @@ RIKSDAGEN_API = "https://riksdagen.se"
 STATE_FILE = "sfs_state.json"
 TABLE_FILE = "jakttider.txt"
 
+
 def check_riksdagen_sfs():
     req = urllib.request.Request(
         RIKSDAGEN_API,
@@ -34,12 +35,16 @@ def check_riksdagen_sfs():
         "undertitel": doc.get("undertitel", "SFS 1987:905")
     }
 
+
 def main():
     today = datetime.date.today().isoformat()
+    api_ok = False
+
     try:
         latest = check_riksdagen_sfs()
+        api_ok = True
     except Exception as e:
-        print(f"Varning vid API-anrop: {e}")
+        print(f"::warning::Varning vid API-anrop mot Riksdagen: {e}")
         latest = {"systemdatum": "api-offline", "undertitel": "SFS 1987:905"}
 
     prev = {}
@@ -47,16 +52,19 @@ def main():
         with open(STATE_FILE, "r", encoding="utf-8") as f:
             prev = json.load(f)
 
-    law_changed = (prev.get("systemdatum") != latest.get("systemdatum"))
+    law_changed = api_ok and (prev.get("systemdatum") != latest.get("systemdatum"))
 
-    with open(STATE_FILE, "w", encoding="utf-8") as f:
-        json.dump(latest, f, ensure_ascii=False, indent=2)
+    if api_ok:
+        with open(STATE_FILE, "w", encoding="utf-8") as f:
+            json.dump(latest, f, ensure_ascii=False, indent=2)
 
     if os.path.exists(TABLE_FILE):
         with open(TABLE_FILE, "r", encoding="utf-8") as f:
             content = f.read()
 
-        status_note = f"# UPPDATERAD: {today} ({latest.get('undertitel', 'SFS 1987:905')})"
+        sfs_label = latest.get("undertitel") or "SFS 1987:905"
+        status_note = f"# UPPDATERAD: {today} ({sfs_label})"
+
         if re.search(r"^# UPPDATERAD:.*$", content, flags=re.MULTILINE):
             content = re.sub(r"^# UPPDATERAD:.*$", status_note, content, flags=re.MULTILINE)
         else:
@@ -66,9 +74,11 @@ def main():
             f.write(content)
 
     if law_changed:
-        print(f"Status uppdaterad: {latest}")
+        print(f"::warning::Jaktförordningen (SFS 1987:905) har uppdaterats hos Riksdagen! Kontrollera jakttider.txt (inkl. älg, klövvilt och småvilt). Nytt systemdatum: {latest.get('systemdatum')}")
+        print(f"Detaljer: {json.dumps(latest, ensure_ascii=False)}")
     else:
-        print(f"Ingen lagändring per {today}.")
+        print(f"Ingen ny lagändring i SFS 1987:905 per {today}.")
+
 
 if __name__ == "__main__":
     main()
