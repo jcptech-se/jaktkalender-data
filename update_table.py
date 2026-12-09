@@ -4,43 +4,63 @@ import os
 import re
 import urllib.request
 
-RIKSDAGEN_API = "https://riksdagen.se"
+RIKSDAGEN_ENDPOINTS = [
+    "https://riksdagen.se",
+    "https://riksdagen.se"
+]
 STATE_FILE = "sfs_state.json"
 TABLE_FILE = "jakttider.txt"
 
 
-def check_riksdagen_sfs():
+def fetch_json(url):
     req = urllib.request.Request(
-        RIKSDAGEN_API,
+        url,
         headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Jaktkalender/1.0",
-            "Accept": "application/json, text/plain, */*"
+            "User-Agent": "curl/8.5.0",
+            "Accept": "application/json"
         }
     )
     with urllib.request.urlopen(req, timeout=25) as resp:
         status_code = resp.getcode()
         raw = resp.read().decode("utf-8-sig", errors="replace").strip()
         if not raw:
-            raise ValueError(f"Tomt svar fran Riksdagen (HTTP {status_code})")
+            raise ValueError(f"Tomt svar fran {url} (HTTP {status_code})")
+        if raw.startswith("<"):
+            raise ValueError(f"Fick HTML istallet for JSON fran {url} (HTTP {status_code})")
+        return json.loads(raw)
+
+
+def check_riksdagen_sfs():
+    last_err = None
+    for url in RIKSDAGEN_ENDPOINTS:
         try:
-            data = json.loads(raw)
-        except json.JSONDecodeError as e:
-            preview = raw[:120].replace("\n", " ")
-            raise ValueError(f"Ogiltigt JSON (HTTP {status_code}): {e} | Svar: {preview}")
+            data = fetch_json(url)
+            # 1. Direktdokument: {"dokumentstatus": {"dokument": {...}}}
+            if "dokumentstatus" in data:
+                doc = data["dokumentstatus"].get("dokument", {})
+                return {
+                    "dok_id": doc.get("dok_id", "sfs-1987-905"),
+                    "datum": doc.get("datum", ""),
+                    "systemdatum": doc.get("systemdatum", ""),
+                    "undertitel": doc.get("undertitel", "SFS 1987:905")
+                }
+            # 2. Dokumentlista: {"dokumentlista": {"dokument": [...]}}
+            if "dokumentlista" in data:
+                docs = data["dokumentlista"].get("dokument", [])
+                if isinstance(docs, dict):
+                    docs = [docs]
+                if docs:
+                    doc = next(iter(docs))
+                    return {
+                        "dok_id": doc.get("dok_id", "sfs-1987-905"),
+                        "datum": doc.get("datum", ""),
+                        "systemdatum": doc.get("systemdatum", ""),
+                        "undertitel": doc.get("undertitel", "SFS 1987:905")
+                    }
+        except Exception as e:
+            last_err = e
 
-    docs = data.get("dokumentlista", {}).get("dokument", [])
-    if isinstance(docs, dict):
-        docs = [docs]
-    if not docs:
-        return {"systemdatum": "okant", "undertitel": "SFS 1987:905"}
-
-    doc = next(iter(docs))
-    return {
-        "dok_id": doc.get("dok_id", ""),
-        "datum": doc.get("datum", ""),
-        "systemdatum": doc.get("systemdatum", ""),
-        "undertitel": doc.get("undertitel", "SFS 1987:905")
-    }
+    raise RuntimeError(f"Alla Riksdagen-endpoints misslyckades. Senaste fel: {last_err}")
 
 
 def main():
