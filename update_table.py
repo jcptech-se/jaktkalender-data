@@ -13,13 +13,20 @@ def check_riksdagen_sfs():
     req = urllib.request.Request(
         RIKSDAGEN_API,
         headers={
-            "User-Agent": "Mozilla/5.0 (compatible; Jaktkalender/1.0)",
-            "Accept": "application/json"
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Jaktkalender/1.0",
+            "Accept": "application/json, text/plain, */*"
         }
     )
     with urllib.request.urlopen(req, timeout=25) as resp:
-        raw = resp.read().decode("utf-8", errors="replace")
-        data = json.loads(raw)
+        status_code = resp.getcode()
+        raw = resp.read().decode("utf-8-sig", errors="replace").strip()
+        if not raw:
+            raise ValueError(f"Tomt svar fran Riksdagen (HTTP {status_code})")
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError as e:
+            preview = raw[:120].replace("\n", " ")
+            raise ValueError(f"Ogiltigt JSON (HTTP {status_code}): {e} | Svar: {preview}")
 
     docs = data.get("dokumentlista", {}).get("dokument", [])
     if isinstance(docs, dict):
