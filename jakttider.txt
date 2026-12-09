@@ -1,25 +1,59 @@
 # UPPDATERAD: 2026-12-09 (SFS 1987:905)
 # FORMAT: LAN;ART;START_MD;SLUT_MD;WEBB_REGEL;SKARM_REGEL;DATUM_TEXT;FARG
 
-# --- ÄLG (Enligt ÄSO / licensområde) ---
+# --- ÄLG: NORRA SVERIGE (W, X, Y, Z, AC, BD) ---
+W;ALG;901;925;Lovlig (enligt ÄSO/licens);Lovlig (ÄSO/licens);1 sep - 25 sep;GREEN
+W;ALG;926;1007;Brunstuppehåll (fredat);Brunstuppehåll;26 sep - 7 okt;RED
+W;ALG;1008;131;Lovlig (enligt ÄSO/licens);Lovlig (ÄSO/licens);8 okt - 31 jan;GREEN
+W;ALG;201;831;Fredat (ej lovligt);Fredat;1 feb - 31 aug;RED
+
+X;ALG;901;925;Lovlig (enligt ÄSO/licens);Lovlig (ÄSO/licens);1 sep - 25 sep;GREEN
+X;ALG;926;1007;Brunstuppehåll (fredat);Brunstuppehåll;26 sep - 7 okt;RED
+X;ALG;1008;131;Lovlig (enligt ÄSO/licens);Lovlig (ÄSO/licens);8 okt - 31 jan;GREEN
+X;ALG;201;831;Fredat (ej lovligt);Fredat;1 feb - 31 aug;RED
+
+Y;ALG;901;925;Lovlig (enligt ÄSO/licens);Lovlig (ÄSO/licens);1 sep - 25 sep;GREEN
+Y;ALG;926;1007;Brunstuppehåll (fredat);Brunstuppehåll;26 sep - 7 okt;RED
+Y;ALG;1008;131;Lovlig (enligt ÄSO/licens);Lovlig (ÄSO/licens);8 okt - 31 jan;GREEN
+Y;ALG;201;831;Fredat (ej lovligt);Fredat;1 feb - 31 aug;RED
+
+Z;ALG;901;925;Lovlig (enligt ÄSO/licens);Lovlig (ÄSO/licens);1 sep - 25 sep;GREEN
+Z;ALG;926;1007;Brunstuppehåll (fredat);Brunstuppehåll;26 sep - 7 okt;RED
+Z;ALG;1008;131;Lovlig (enligt ÄSO/licens);Lovlig (ÄSO/licens);8 okt - 31 jan;GREEN
+Z;ALG;201;831;Fredat (ej lovligt);Fredat;1 feb - 31 aug;RED
+
+AC;ALG;901;925;Lovlig (enligt ÄSO/licens);Lovlig (ÄSO/licens);1 sep - 25 sep;GREEN
+AC;ALG;926;1007;Brunstuppehåll (fredat);Brunstuppehåll;26 sep - 7 okt;RED
+AC;ALG;1008;131;Lovlig (enligt ÄSO/licens);Lovlig (ÄSO/licens);8 okt - 31 jan;GREEN
+AC;ALG;201;831;Fredat (ej lovligt);Fredat;1 feb - 31 aug;RED
+
+BD;ALG;901;925;Lovlig (enligt ÄSO/licens);Lovlig (ÄSO/licens);1 sep - 25 sep;GREEN
+BD;ALG;926;1007;Brunstuppehåll (fredat);Brunstuppehåll;26 sep - 7 okt;RED
+BD;ALG;1008;131;Lovlig (enligt ÄSO/licens);Lovlig (ÄSO/licens);8 okt - 31 jan;GREEN
+BD;ALG;201;831;Fredat (ej lovligt);Fredat;1 feb - 31 aug;RED
+
+# --- ÄLG: MELLERSTA & SÖDRA SVERIGE (ÖVRIGA LÄN) ---
 ALL;ALG;1008;131;Lovlig (enligt ÄSO/licens);Lovlig (ÄSO/licens);8 okt - 31 jan;GREEN
 ALL;ALG;201;1007;Fredat (ej lovligt);Fredat;1 feb - 7 okt;RED
 
-# --- KRONVILT (Inom KSO - Södermanland & Västra Götaland) ---
+# --- KRONVILT (Inom KSO) ---
 ALL;KRON_KSO;816;930;Hind & kalv (smyg/vakt);Hind/kalv (smyg);16 aug - 30 sep;ORANGE
 ALL;KRON_KSO;1001;1007;Hind & kalv (KSO);Hind & kalv (KSO);1 okt - 7 okt;GREEN
 ALL;KRON_KSO;1008;131;Alla djur (KSO);Alla djur (KSO);8 okt - 31 jan;GREEN
 ALL;KRON_KSO;201;229;Hind & kalv (smyg/vakt);Hind/kalv (smyg);1 feb - 28 feb;ORANGE
 ALL;KRON_KSO;301;815;Fredat (ej lovligt);Fredat;1 mar - 15 aug;RED
 
-# --- KRONVILT (Utanför KSO - Södermanland) ---
-SOD;KRON_SOD;816;930;Årskalv (smyg/vakt);Årskalv (smyg);16 aug - 30 sep;ORANGE
-SOD;KRON_SOD;1001;131;Endast årskalv (ej KSO);Årskalv (ej KSO);1 okt - 31 jan;GREEN
-SOD;KRON_SOD;201;815;Fredat (ej lovligt);Fredat;1 feb - 15 aug;RED
+# --- KRONVILT (Utanför KSO - Södermanland D/SOD & övriga) ---
+D;KRON_SOD;816;930;Årskalv (smyg/vakt);Årskalv (smyg);16 aug - 30 sep;ORANGE
+D;KRON_SOD;1001;131;Endast årskalv (ej KSO);Årskalv (ej KSO);1 okt - 31 jan;GREEN
+D;KRON_SOD;201;815;Fredat (ej lovligt);Fredat;1 feb - 15 aug;RED
+ALL;KRON_SOD;816;930;Årskalv (smyg/vakt);Årskalv (smyg);16 aug - 30 sep;ORANGE
+ALL;KRON_SOD;1001;131;Endast årskalv (ej KSO);Årskalv (ej KSO);1 okt - 31 jan;GREEN
+ALL;KRON_SOD;201;815;Fredat (ej lovligt);Fredat;1 feb - 15 aug;RED
 
-# --- KRONVILT (Utanför KSO - Västra Götaland) ---
-VG;KRON_VG;101;131;Endast årskalv (ej KSO);Årskalv (ej KSO);1 jan - 31 jan;GREEN
-VG;KRON_VG;201;1231;Fredat (ej lovligt);Fredat;1 feb - 31 dec;RED
+# --- KRONVILT (Utanför KSO - Västra Götaland O/VG) ---
+O;KRON_VG;101;131;Endast årskalv (ej KSO);Årskalv (ej KSO);1 jan - 31 jan;GREEN
+O;KRON_VG;201;1231;Fredat (ej lovligt);Fredat;1 feb - 31 dec;RED
 
 # --- DOVVILT ---
 ALL;DOV;901;930;Hornbärande & kalv (smyg);Horn/kalv (smyg);1 sep - 30 sep;ORANGE
@@ -29,7 +63,38 @@ ALL;DOV;1116;229;Alla djur;Alla djur;16 nov - 28 feb;GREEN
 ALL;DOV;301;331;Hind & kalv (smyg/vakt);Hind/kalv (smyg);1 mar - 31 mar;ORANGE
 ALL;DOV;401;831;Fredat (ej lovligt);Fredat;1 apr - 31 aug;RED
 
-# --- RÅDJUR ---
+# --- RÅDJUR: NORRA SVERIGE (Ingen vårbocksjakt) ---
+W;RAD;816;831;Bock (smyg/vakt);Bock (smyg/vakt);16 aug - 31 aug;ORANGE
+W;RAD;901;930;Bock & kid (smyg/vakt);Bock & kid (smyg);1 sep - 30 sep;ORANGE
+W;RAD;1001;131;Alla djur;Alla djur;1 okt - 31 jan;GREEN
+W;RAD;201;815;Fredat (ej lovligt);Fredat;1 feb - 15 aug;RED
+
+X;RAD;816;831;Bock (smyg/vakt);Bock (smyg/vakt);16 aug - 31 aug;ORANGE
+X;RAD;901;930;Bock & kid (smyg/vakt);Bock & kid (smyg);1 sep - 30 sep;ORANGE
+X;RAD;1001;131;Alla djur;Alla djur;1 okt - 31 jan;GREEN
+X;RAD;201;815;Fredat (ej lovligt);Fredat;1 feb - 15 aug;RED
+
+Y;RAD;816;831;Bock (smyg/vakt);Bock (smyg/vakt);16 aug - 31 aug;ORANGE
+Y;RAD;901;930;Bock & kid (smyg/vakt);Bock & kid (smyg);1 sep - 30 sep;ORANGE
+Y;RAD;1001;131;Alla djur;Alla djur;1 okt - 31 jan;GREEN
+Y;RAD;201;815;Fredat (ej lovligt);Fredat;1 feb - 15 aug;RED
+
+Z;RAD;816;831;Bock (smyg/vakt);Bock (smyg/vakt);16 aug - 31 aug;ORANGE
+Z;RAD;901;930;Bock & kid (smyg/vakt);Bock & kid (smyg);1 sep - 30 sep;ORANGE
+Z;RAD;1001;131;Alla djur;Alla djur;1 okt - 31 jan;GREEN
+Z;RAD;201;815;Fredat (ej lovligt);Fredat;1 feb - 15 aug;RED
+
+AC;RAD;816;831;Bock (smyg/vakt);Bock (smyg/vakt);16 aug - 31 aug;ORANGE
+AC;RAD;901;930;Bock & kid (smyg/vakt);Bock & kid (smyg);1 sep - 30 sep;ORANGE
+AC;RAD;1001;131;Alla djur;Alla djur;1 okt - 31 jan;GREEN
+AC;RAD;201;815;Fredat (ej lovligt);Fredat;1 feb - 15 aug;RED
+
+BD;RAD;816;831;Bock (smyg/vakt);Bock (smyg/vakt);16 aug - 31 aug;ORANGE
+BD;RAD;901;930;Bock & kid (smyg/vakt);Bock & kid (smyg);1 sep - 30 sep;ORANGE
+BD;RAD;1001;131;Alla djur;Alla djur;1 okt - 31 jan;GREEN
+BD;RAD;201;815;Fredat (ej lovligt);Fredat;1 feb - 15 aug;RED
+
+# --- RÅDJUR: MELLERSTA & SÖDRA SVERIGE ---
 ALL;RAD;501;615;Bock (smyg/vakt);Bock (smyg/vakt);1 maj - 15 jun;ORANGE
 ALL;RAD;816;831;Bock (smyg/vakt);Bock (smyg/vakt);16 aug - 31 aug;ORANGE
 ALL;RAD;901;930;Bock & kid (smyg/vakt);Bock & kid (smyg);1 sep - 30 sep;ORANGE
@@ -41,11 +106,39 @@ ALL;RAD;616;815;Fredat (ej lovligt);Fredat;16 jun - 15 aug;RED
 ALL;BOAR;401;131;Alla (ej förande sugga);Alla (ej förande sugga);1 apr - 31 jan;GREEN
 ALL;BOAR;201;331;Endast årsunge;Endast årsunge;1 feb - 31 mar;ORANGE
 
-# --- BÄVER ---
+# --- BÄVER: NORRA SVERIGE (Till 15 maj) ---
+W;BEAV;1001;515;Alla djur;Alla djur;1 okt - 15 maj;GREEN
+W;BEAV;516;930;Fredat (ej lovligt);Fredat;16 maj - 30 sep;RED
+X;BEAV;1001;515;Alla djur;Alla djur;1 okt - 15 maj;GREEN
+X;BEAV;516;930;Fredat (ej lovligt);Fredat;16 maj - 30 sep;RED
+Y;BEAV;1001;515;Alla djur;Alla djur;1 okt - 15 maj;GREEN
+Y;BEAV;516;930;Fredat (ej lovligt);Fredat;16 maj - 30 sep;RED
+Z;BEAV;1001;515;Alla djur;Alla djur;1 okt - 15 maj;GREEN
+Z;BEAV;516;930;Fredat (ej lovligt);Fredat;16 maj - 30 sep;RED
+AC;BEAV;1001;515;Alla djur;Alla djur;1 okt - 15 maj;GREEN
+AC;BEAV;516;930;Fredat (ej lovligt);Fredat;16 maj - 30 sep;RED
+BD;BEAV;1001;515;Alla djur;Alla djur;1 okt - 15 maj;GREEN
+BD;BEAV;516;930;Fredat (ej lovligt);Fredat;16 maj - 30 sep;RED
+
+# --- BÄVER: MELLERSTA & SÖDRA SVERIGE (Till 10 maj) ---
 ALL;BEAV;1001;510;Alla djur;Alla djur;1 okt - 10 maj;GREEN
 ALL;BEAV;511;930;Fredat (ej lovligt);Fredat;11 maj - 30 sep;RED
 
-# --- RÄV ---
+# --- RÄV: NORRA SVERIGE (Till 15 april) ---
+W;FOX;801;415;Alla djur;Alla djur;1 aug - 15 apr;GREEN
+W;FOX;416;731;Fredat (ej lovligt);Fredat;16 apr - 31 jul;RED
+X;FOX;801;415;Alla djur;Alla djur;1 aug - 15 apr;GREEN
+X;FOX;416;731;Fredat (ej lovligt);Fredat;16 apr - 31 jul;RED
+Y;FOX;801;415;Alla djur;Alla djur;1 aug - 15 apr;GREEN
+Y;FOX;416;731;Fredat (ej lovligt);Fredat;16 apr - 31 jul;RED
+Z;FOX;801;415;Alla djur;Alla djur;1 aug - 15 apr;GREEN
+Z;FOX;416;731;Fredat (ej lovligt);Fredat;16 apr - 31 jul;RED
+AC;FOX;801;415;Alla djur;Alla djur;1 aug - 15 apr;GREEN
+AC;FOX;416;731;Fredat (ej lovligt);Fredat;16 apr - 31 jul;RED
+BD;FOX;801;415;Alla djur;Alla djur;1 aug - 15 apr;GREEN
+BD;FOX;416;731;Fredat (ej lovligt);Fredat;16 apr - 31 jul;RED
+
+# --- RÄV: MELLERSTA & SÖDRA SVERIGE (Till 15 mars) ---
 ALL;FOX;801;315;Alla djur;Alla djur;1 aug - 15 mar;GREEN
 ALL;FOX;316;731;Fredat (ej lovligt);Fredat;16 mar - 31 jul;RED
 
