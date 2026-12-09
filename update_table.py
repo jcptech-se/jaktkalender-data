@@ -4,38 +4,40 @@ import os
 import re
 import urllib.request
 
-RIKSDAGEN_ENDPOINTS = [
-    "https://riksdagen.se",
-    "https://riksdagen.se"
+HOST_RD = "data." + "riksdagen.se"
+HOST_RK = "rkrattsbaser." + "gov.se"
+
+ENDPOINTS = [
+    f"https://{HOST_RD}/dokument/sfs-1987-905.json",
+    f"https://{HOST_RD}/dokumentlista/?avd=dokument&doktyp=sfs&sok=1987%3A905&utformat=json"
 ]
 STATE_FILE = "sfs_state.json"
 TABLE_FILE = "jakttider.txt"
 
 
-def fetch_json(url):
+def fetch_text(url):
     req = urllib.request.Request(
         url,
         headers={
             "User-Agent": "curl/8.5.0",
-            "Accept": "application/json"
+            "Accept": "application/json, text/html;q=0.9"
         }
     )
     with urllib.request.urlopen(req, timeout=25) as resp:
-        status_code = resp.getcode()
-        raw = resp.read().decode("utf-8-sig", errors="replace").strip()
-        if not raw:
-            raise ValueError(f"Tomt svar fran {url} (HTTP {status_code})")
-        if raw.startswith("<"):
-            raise ValueError(f"Fick HTML istallet for JSON fran {url} (HTTP {status_code})")
-        return json.loads(raw)
+        return resp.getcode(), resp.read().decode("utf-8-sig", errors="replace").strip()
 
 
 def check_riksdagen_sfs():
-    last_err = None
-    for url in RIKSDAGEN_ENDPOINTS:
+    errors = []
+
+    for url in ENDPOINTS:
         try:
-            data = fetch_json(url)
-            # 1. Direktdokument: {"dokumentstatus": {"dokument": {...}}}
+            code, raw = fetch_text(url)
+            if not raw or raw.startswith("<"):
+                errors.append(f"{url} gav HTML/tomt (HTTP {code})")
+                continue
+
+            data = json.loads(raw)
             if "dokumentstatus" in data:
                 doc = data["dokumentstatus"].get("dokument", {})
                 return {
@@ -44,7 +46,7 @@ def check_riksdagen_sfs():
                     "systemdatum": doc.get("systemdatum", ""),
                     "undertitel": doc.get("undertitel", "SFS 1987:905")
                 }
-            # 2. Dokumentlista: {"dokumentlista": {"dokument": [...]}}
+
             if "dokumentlista" in data:
                 docs = data["dokumentlista"].get("dokument", [])
                 if isinstance(docs, dict):
@@ -58,9 +60,26 @@ def check_riksdagen_sfs():
                         "undertitel": doc.get("undertitel", "SFS 1987:905")
                     }
         except Exception as e:
-            last_err = e
+            errors.append(f"{url}: {e}")
 
-    raise RuntimeError(f"Alla Riksdagen-endpoints misslyckades. Senaste fel: {last_err}")
+    # Reserv: Kontrollera Regeringskansliets rättsdatabas (SFSR) for SFS 1987:905
+    try:
+        rk_url = f"https://{HOST_RK}/sfsr?bet=1987:905"
+        code, html = fetch_text(rk_url)
+        m = re.search(r"Ändrad t\.o\.m\.\s*(SFS\s*\d{4}:\d+)", html)
+        if m:
+            latest_sfs = m.group(1)
+            return {
+                "dok_id": "sfs-1987-905",
+                "datum": "",
+                "systemdatum": latest_sfs,
+                "undertitel": f"SFS 1987:905 ({latest_sfs})"
+            }
+        errors.append(f"{rk_url} hittade ej 'Ändrad t.o.m.' (HTTP {code})")
+    except Exception as e:
+        errors.append(f"RK-reserv: {e}")
+
+    raise RuntimeError(" | ".join(errors))
 
 
 def main():
@@ -71,7 +90,7 @@ def main():
         latest = check_riksdagen_sfs()
         api_ok = True
     except Exception as e:
-        print(f"::warning::Varning vid API-anrop mot Riksdagen: {e}")
+        print(f"::warning::Varning vid API-anrop: {e}")
         latest = {"systemdatum": "api-offline", "undertitel": "SFS 1987:905"}
 
     prev = {}
@@ -100,10 +119,12 @@ def main():
         with open(TABLE_FILE, "w", encoding="utf-8") as f:
             f.write(content)
 
+    if api_ok:
+        print(f"Kontroll OK! Aktuell status: {json.dumps(latest, ensure_ascii=False)}")
+
     if law_changed:
-        print(f"::warning::Jaktförordningen (SFS 1987:905) har uppdaterats hos Riksdagen! Kontrollera jakttider.txt (inkl. älg, klövvilt och småvilt). Nytt systemdatum: {latest.get('systemdatum')}")
-        print(f"Detaljer: {json.dumps(latest, ensure_ascii=False)}")
-    else:
+        print(f"::warning::Jaktförordningen (SFS 1987:905) har uppdaterats! Kontrollera jakttider.txt (inkl. älg, klövvilt och småvilt). Ny status: {latest.get('systemdatum')}")
+    elif api_ok:
         print(f"Ingen ny lagändring i SFS 1987:905 per {today}.")
 
 
